@@ -1,26 +1,33 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 
-const LIMIT_MAX_CHARS = 200;
+// One-line perfect pancakes recipe for make.fun.
+// The recipe must stay a single sentence on a single line, at most
+// 200 characters, and the program writes it verbatim to entry.txt.
 
-const PANCAKES_RECIPE =
+const MAX_ENTRY_CHARS = 200;
+
+const RECIPE_TEXT =
   "Mix 200g flour, 2tsp baking powder, 1tsp baking soda and 240ml buttermilk, rest 10 min in the fridge, then fry in an oiled cast-iron pan over medium-low heat until bubbles cover the top, flip once.";
 
-function assertValidEntry(line: string): void {
-  const codepoints = Array.from(line).length;
-  if (codepoints < 1 || codepoints > LIMIT_MAX_CHARS) {
-    throw new RangeError(`Expected 1..${LIMIT_MAX_CHARS} characters, got ${codepoints}`);
+function entryIsValid(candidate: string): boolean {
+  const length = Array.from(candidate).length;
+  if (length === 0 || length > MAX_ENTRY_CHARS) {
+    return false;
   }
-  if (!line.trim()) {
-    throw new Error("Recipe line cannot be blank or whitespace-only");
+  if (candidate.trim().length === 0) {
+    return false;
   }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("Recipe must stay on a single line");
+  if (candidate.includes("\n") || candidate.includes("\r")) {
+    return false;
   }
+  return true;
 }
 
-assertValidEntry(PANCAKES_RECIPE);
+if (!entryIsValid(RECIPE_TEXT)) {
+  throw new Error("Recipe must be a single non-blank line of at most 200 characters");
+}
 
-const targetDir = process.env.ENTRY_OUTPUT_DIR ?? "/output";
-fs.mkdirSync(targetDir, { recursive: true });
-fs.writeFileSync(path.join(targetDir, "entry.txt"), PANCAKES_RECIPE, "utf8");
+const outputDir = process.env.ENTRY_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(outputDir, { recursive: true });
+fs.writeFileSync(path.join(outputDir, "entry.txt"), RECIPE_TEXT, "utf8");
