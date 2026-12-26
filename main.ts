@@ -25,7 +25,8 @@ function entryIsValid(candidate: string): boolean {
 }
 
 if (!entryIsValid(RECIPE_TEXT)) {
-  throw new Error("Recipe must be a single non-blank line of at most 200 characters");
+  // Refuse to emit a malformed entry rather than write a bad file.
+  throw new Error(`Invalid recipe entry: ${RECIPE_TEXT.length} characters`);
 }
 
 const outputDir = process.env.ENTRY_OUTPUT_DIR ?? "/output";
