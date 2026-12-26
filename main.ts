@@ -4,7 +4,7 @@ import * as path from "node:path";
 const LIMIT_MAX_CHARS = 200;
 
 const PANCAKES_RECIPE =
-  "Mix 200g flour, 2tsp baking powder, 1tsp soda and 240ml buttermilk, rest 10 min in the fridge, then fry in a lightly oiled cast-iron pan over medium-low heat until bubbles cover the top, flip once.";
+  "Mix 200g flour, 2tsp baking powder, 1tsp baking soda and 240ml buttermilk, rest 10 min in the fridge, then fry in an oiled cast-iron pan over medium-low heat until bubbles cover the top, flip once.";
 
 function assertValidEntry(line: string): void {
   const codepoints = Array.from(line).length;
